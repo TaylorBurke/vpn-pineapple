@@ -38,6 +38,7 @@ omarchy bar set taylorburke.vpn-pineapple interface wg1
 | Connect command | `connectCommand` | Replaces the preset's Connect action. Runs with bash |
 | Disconnect command | `disconnectCommand` | Replaces the preset's Disconnect action. Runs with bash |
 | Run custom commands in a terminal | `useTerminal` | Opens the two commands above in a terminal, so `sudo` can ask for a password |
+| Pause Tailscale DNS | `pauseTailscaleDns` | AirVPN preset only, off by default. See [AirVPN with Tailscale](#airvpn-with-tailscale) |
 
 ### Presets
 
@@ -59,6 +60,24 @@ The AirVPN preset is the one in daily use. The WireGuard and Mullvad presets run
 the standard commands for those tools but have not yet been tested against a
 live tunnel. Reports are welcome.
 
+### AirVPN with Tailscale
+
+Eddie and Tailscale can both rewrite `/etc/resolv.conf`. When they fight over
+it, Tailscale can end up saving AirVPN's DNS server as your normal one, and name
+lookups then fail after you disconnect. If you use both, turn on **Pause
+Tailscale DNS**, or run:
+
+```sh
+omarchy bar set taylorburke.vpn-pineapple pauseTailscaleDns true
+```
+
+Connect then runs `tailscale set --accept-dns=false` before starting Eddie, and
+a temporary systemd unit turns it back on when Eddie exits, even if Eddie
+crashes or you close its terminal. Tailscale stays connected, but reach your
+devices by Tailscale IP rather than by name while the VPN is up. If you already
+keep Tailscale's DNS off, it stays off. It has no effect if you set your own
+Connect command.
+
 ### Custom examples
 
 | VPN | Interface | Connect | Disconnect |
@@ -73,7 +92,8 @@ password, such as `nmcli`.
 Every two seconds the widget checks whether `/sys/class/net/<interface>` exists
 and reads the interface's IPv4 address with `ip`. That is all it watches, so it
 never needs root and works no matter how the tunnel was started. Commands run
-only when you press Connect or Disconnect. The interface name is checked
+only when you press Connect or Disconnect, apart from the unit that turns
+Tailscale's DNS back on if you use that setting. The interface name is checked
 against Linux's naming rules before use and passed to commands as an argument,
 never spliced into a script.
 

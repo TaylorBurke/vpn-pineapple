@@ -23,5 +23,7 @@
   "settings.disconnect": "Disconnect command",
   "settings.commandHelp": "Blank uses the preset's. Runs with bash",
   "settings.terminal": "Run commands in a terminal",
-  "settings.terminalHelp": "For sudo prompts. Applies to the two commands above"
+  "settings.terminalHelp": "For sudo prompts. Applies to the two commands above",
+  "settings.tailscaleDns": "Pause Tailscale DNS",
+  "settings.tailscaleDnsHelp": "Off while Eddie runs, so they don't fight over DNS. Not used with your own Connect command"
 }
