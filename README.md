@@ -68,7 +68,7 @@ lookups then fail after you disconnect. If you use both, turn on **Pause
 Tailscale DNS**, or run:
 
 ```sh
-omarchy bar set taylorburke.vpn-pineapple pauseTailscaleDns true
+omarchy bar set taylorburke.vpn-pineapple pauseTailscaleDns true --json
 ```
 
 Connect then runs `tailscale set --accept-dns=false` before starting Eddie, and
