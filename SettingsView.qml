@@ -137,6 +137,16 @@ Column {
       onToggled: view.apply({ useTerminal: !checked })
     }
   }
+  SettingRow {
+    visible: view.widget.isEddie
+    label: view.widget.strings.t("settings.tailscaleDns", "Pause Tailscale DNS")
+    help: view.widget.strings.t("settings.tailscaleDnsHelp", "Off while Eddie runs, so they don't fight over DNS. Not used with your own Connect command")
+    ToggleSwitch {
+      checked: view.widget.setting("pauseTailscaleDns", false) === true
+      foreground: view.ink
+      onToggled: view.apply({ pauseTailscaleDns: !checked })
+    }
+  }
 
   PlainLabel {
     visible: view.error !== ""

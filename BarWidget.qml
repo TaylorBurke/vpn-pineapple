@@ -164,7 +164,8 @@ BarWidget {
       Quickshell.execDetached(setting("useTerminal", true)
         ? terminalCommand(connectOverride) : ["sh", "-c", connectOverride])
     } else if (isEddie) {
-      Quickshell.execDetached(["omarchy-launch-terminal", "bash", pluginDir + "/vpn-connect.sh"])
+      Quickshell.execDetached(["omarchy-launch-terminal", "bash", pluginDir + "/vpn-connect.sh"]
+        .concat(setting("pauseTailscaleDns", false) === true ? ["--pause-tailscale-dns"] : []))
     } else if (preset === "WireGuard (wg-quick)") {
       Quickshell.execDetached(terminalCommand('sudo wg-quick up "$1"', [iface]))
     } else if (preset === "Mullvad") {
