@@ -71,9 +71,10 @@ Tailscale DNS**, or run:
 omarchy bar set taylorburke.vpn-pineapple pauseTailscaleDns true --json
 ```
 
-Connect then runs `tailscale set --accept-dns=false` before starting Eddie, and
-a temporary systemd unit turns it back on when Eddie exits, even if Eddie
-crashes or you close its terminal. Tailscale stays connected, but reach your
+Connect then starts a temporary systemd unit, using `sudo`, that runs
+`tailscale set --accept-dns=false` before Eddie starts and turns it back on when
+Eddie exits, even if Eddie crashes or you close its terminal. Root runs only
+system programs by full path, never a file from the plugin folder. Tailscale stays connected, but reach your
 devices by Tailscale IP rather than by name while the VPN is up. If you already
 keep Tailscale's DNS off, it stays off. It has no effect if you set your own
 Connect command.
